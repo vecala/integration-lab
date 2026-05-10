@@ -1,0 +1,84 @@
+openapi: 3.0.3
+info:
+  title: Integration Lab Mock API
+  version: 1.0.0
+  description: Mock API for WSO2 APIM and integration lab
+
+servers:
+  - url: http://localhost:4010
+
+paths:
+  /:
+    get:
+      summary: Health endpoint
+      operationId: root
+      responses:
+        '200':
+          description: Prism mock root
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Prism mock server running
+  /customers:
+    get:
+      summary: List customers
+      operationId: listCustomers
+      responses:
+        '200':
+          description: Listado clientes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Customer'
+              example:
+                - id: CUST-001
+                  name: Pablo Lacave
+                  email: pablo@example.com
+                  status: ACTIVE
+                - id: CUST-002
+                  name: Ana García
+                  email: ana@example.com
+                  status: ACTIVE
+
+  /customers/{customerId}:
+    get:
+      summary: Get customer by id
+      operationId: getCustomerById
+      parameters:
+        - name: customerId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Customer found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+
+components:
+  schemas:
+    Customer:
+      type: object
+      required:
+        - id
+        - name
+        - email
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        status:
+          type: string

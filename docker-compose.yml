@@ -1,0 +1,51 @@
+version: '3.9'
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: local-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass123
+      MYSQL_DATABASE: apim_shared_db,apim_db,regdb
+      MYSQL_USER: wso2user
+      MYSQL_PASSWORD: wso2pass123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpass123"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mysql-admin:
+    image: adminer:4
+    container_name: local-mysql-admin
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      ADMINER_DEFAULT_SERVER: mysql
+
+  wso2am:
+    image: wso2/wso2am:4.3.0
+    container_name: local-wso2am
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "9443:9443"   # Management Console HTTPS
+      - "8243:8243"   # Gateway HTTPS
+      - "8280:8280"   # Gateway HTTP
+    volumes:
+      - ./wso2am-conf:/home/wso2carbon/wso2am-4.3.0/repository/conf
+      - wso2am-data:/home/wso2carbon/wso2am-4.3.0/repository/deployment/server
+
+volumes:
+  mysql_data:
+  wso2am-data:

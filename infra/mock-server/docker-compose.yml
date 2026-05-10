@@ -1,0 +1,19 @@
+services:
+  prism-mock:
+    image: stoplight/prism:4.10.3
+    container_name: ilab-prism-mock
+    restart: unless-stopped
+    platform: linux/amd64
+    command: >
+      mock -h 0.0.0.0 /tmp/specs/petstore.yaml
+    ports:
+      - "${PRISM_PORT}:4010"
+    volumes:
+      - ./specs:/tmp/specs:ro
+    networks:
+      - integration_net
+
+networks:
+  integration_net:
+    external: true
+    name: ${SHARED_DOCKER_NETWORK}

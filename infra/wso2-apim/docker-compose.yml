@@ -1,0 +1,23 @@
+services:
+  wso2am:
+    image: ${WSO2_IMAGE}
+    container_name: ilab-wso2am
+    restart: unless-stopped
+    ports:
+      - "${WSO2_MGMT_HTTPS_PORT}:9443"
+      - "${WSO2_GATEWAY_HTTPS_PORT}:8243"
+      - "${WSO2_GATEWAY_HTTP_PORT}:8280"
+    volumes:
+      - ./conf/deployment.toml:/home/wso2carbon/wso2am-4.3.0/repository/conf/deployment.toml:ro
+      # - ./conf/user-mgt.xml:/home/wso2carbon/wso2am-4.3.0/repository/conf/user-mgt.xml
+      - wso2am_repository:/home/wso2carbon/wso2am-4.3.0/repository/deployment/server
+    networks:
+      - integration_net
+
+volumes:
+  wso2am_repository:
+
+networks:
+  integration_net:
+    external: true
+    name: ${SHARED_DOCKER_NETWORK}
