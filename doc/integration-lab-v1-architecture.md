@@ -2,7 +2,7 @@
 
 ## Visión general
 
-Este laboratorio v1 define un entorno local, basado en Docker Compose, para validar un patrón de plataforma de integración centrado en gobierno de APIs, automatización ligera e implementación desacoplada de backends. La primera versión del laboratorio queda compuesta por WSO2 API Manager, MySQL, Adminer, n8n y Prism Mock Server, organizados por stacks independientes y conectados mediante una red Docker compartida. [cite:467][cite:470][cite:466][cite:586]
+Este laboratorio v.1 define un entorno local, basado en Docker Compose, para validar un patrón de plataforma de integración centrado en gobierno de APIs, automatización ligera e implementación desacoplada de backends. La primera versión del laboratorio queda compuesta por WSO2 API Manager, MySQL, Adminer, n8n y Prism Mock Server, organizados por stacks independientes y conectados mediante una red Docker compartida. [cite:467][cite:470][cite:466][cite:586]
 
 El objetivo de esta primera versión es disponer de una base funcional para demostrar el ciclo de vida API end-to-end: definición de contrato OpenAPI, simulación de backend, publicación y securización en API Manager, y automatización/integración rápida con n8n, sin necesidad de tener todavía microservicios Spring Boot reales desarrollados. [cite:470][web:543][web:490][web:485]
 
